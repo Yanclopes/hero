@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/11/14 10:17:27.000.192,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Project1.dproj=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\hero.dproj</Transaction>
+    <Transaction>2025/11/14 10:17:37.000.605,=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 10:18:22.000.415,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\NameCommand.pas</Transaction>
+    <Transaction>2025/11/14 10:19:46.000.124,=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 10:20:07.000.621,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Command.pas</Transaction>
+    <Transaction>2025/11/14 10:23:09.000.361,=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 10:23:15.000.581,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\AgeCommand.pas</Transaction>
+    <Transaction>2025/11/14 10:23:21.000.754,=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 10:23:28.000.796,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\Unit1.pas=C:\Users\Yan.lopes\Documents\RAD Studio\Projects\HelpCommand.pas</Transaction>
+    <Transaction>2025/11/14 10:32:37.000.227,C:\Users\Yan.lopes\Documents\RAD Studio\Projects\hero.dproj=C:\Users\Yan.lopes\Desktop\hero\hero.dproj</Transaction>
+    <Transaction>2025/11/14 15:57:40.000.057,=C:\Users\Yan.lopes\Desktop\hero\SDCommand.pas</Transaction>
+    <Transaction>2025/11/14 16:11:40.000.977,=C:\Users\Yan.lopes\Desktop\hero\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 16:11:54.000.059,C:\Users\Yan.lopes\Desktop\hero\Unit1.pas=C:\Users\Yan.lopes\Desktop\hero\SDCreateCommand.pas</Transaction>
+    <Transaction>2025/11/14 16:37:05.300,=C:\Users\Yan.lopes\Desktop\hero\Unit1.pas</Transaction>
+    <Transaction>2025/11/14 16:37:22.090,C:\Users\Yan.lopes\Desktop\hero\CompositeCommand.pas=C:\Users\Yan.lopes\Desktop\hero\Unit1.pas</Transaction>
+  </Transactions>
+</BorlandProject>

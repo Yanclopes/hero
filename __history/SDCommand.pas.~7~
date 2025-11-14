@@ -1,0 +1,109 @@
+unit SDCommand;
+
+interface
+
+uses
+  Command,
+  SDCreateCommand,
+  HelpCommand,
+  SysUtils,
+  Classes,
+  Generics.Collections;
+
+type
+  TSDCommand = class(TCompositeCommand)
+  private
+    procedure ShowHelp;
+  public
+    constructor Create;
+
+    function GetKey: string; override;
+    function GetHelp: string; override;
+    procedure Execute(const Args: TArray<string>); override;
+  end;
+
+implementation
+
+constructor TSDCommand.Create;
+begin
+  inherited Create;
+
+  RegisterSubCommand(TSDCreateCommand.Create);
+  RegisterSubCommand(THelpCommand.Create());
+end;
+
+function TSDCommand.GetKey: string;
+begin
+  Result := 'sd';
+end;
+
+function TSDCommand.GetHelp: string;
+begin
+  Result := 'Gerencia os SDs. Use "sd help" para saber mais.';
+end;
+
+
+procedure TSDCommand.Execute(const Args: TArray<string>);
+var
+  SubCmdKey: string;
+  SubCmdArgs: TArray<string>;
+  SubCmdToExec: ICommand; // O comando "filho"
+  i: Integer;
+begin
+  if Length(Args) = 0 then
+  begin
+    ShowHelp;
+    Exit;
+  end;
+
+  SubCmdKey := LowerCase(Args[0]);
+
+  if (SubCmdKey = 'help') or (SubCmdKey = '-h') then
+  begin
+    ShowHelp;
+    Exit;
+  end;
+
+  if SubCommands.TryGetValue(SubCmdKey, SubCmdToExec) then
+  begin
+    // 2. Prepara os argumentos para o filho (o "resto")
+    if Length(Args) > 1 then
+    begin
+      SetLength(SubCmdArgs, Length(Args) - 1);
+      for i := 1 to Length(Args) - 1 do
+        SubCmdArgs[i - 1] := Args[i];
+    end
+    else
+    begin
+      SetLength(SubCmdArgs, 0); // Sem argumentos
+    end;
+
+    // 3. Executa o filho, passando os argumentos
+    //    (Sem validação aqui no pai)
+    SubCmdToExec.Execute(SubCmdArgs);
+  end
+  else
+  begin
+    // O comando nem existe
+    Writeln(Format('Erro: "%s" nao e um subcomando valido de "sd".', [SubCmdKey]));
+    ShowHelp;
+    Exit;
+  end;
+end;
+
+
+procedure TSDCommand.ShowHelp;
+var
+  KeyValue: TPair<string, ICommand>;
+begin
+  Writeln('Uso: hero sd <subcomando> [argumentos]');
+  Writeln;
+  Writeln('Subcomandos disponiveis:');
+
+  for KeyValue in SubCommands do
+  begin
+    Writeln(Format('  %-10s : %s', [KeyValue.Key, KeyValue.Value.GetHelp]));
+  end;
+end;
+
+end.

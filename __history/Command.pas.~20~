@@ -1,0 +1,53 @@
+procedure TSDCommand.Execute(const Args: TArray<string>);
+var
+  SubCmdKey: string;
+  SubCmdArgs: TArray<string>;
+  SubCmdToExec: ICommand; // O comando "filho"
+  i: Integer;
+begin
+  if Length(Args) = 0 then
+  begin
+    ShowHelp;
+    Exit;
+  end;
+
+  SubCmdKey := LowerCase(Args[0]);
+
+  if (SubCmdKey = 'help') or (SubCmdKey = '-h') then
+  begin
+    ShowHelp;
+    Exit;
+  end;
+
+  if not SubCommands.TryGetValue(SubCmdKey, SubCmdToExec) then
+  begin
+    Writeln(Format('Erro: "%s" nao e um subcomando valido de "sd".', [SubCmdKey]));
+    ShowHelp;
+    Exit;
+  end;
+  if Length(Args) > 1 then
+  begin
+    SetLength(SubCmdArgs, Length(Args) - 1);
+    for i := 1 to Length(Args) - 1 do
+      SubCmdArgs[i - 1] := Args[i];
+  end
+  else
+  begin
+    SetLength(SubCmdArgs, 0);
+  end;
+
+  if Length(SubCmdArgs) < SubCmdToExec.GetMinArgs then
+  begin
+    Writeln(Format('Erro: Faltam argumentos para o comando "%s".', [SubCmdKey]));
+    Writeln(Format('Uso: hero sd %s', [SubCmdToExec.GetSyntax]));
+    Exit;
+  end;
+
+  if (SubCmdToExec.GetMaxArgs <> -1) and (Length(SubCmdArgs) > SubCmdToExec.GetMaxArgs) then
+  begin
+    Writeln(Format('Erro: Argumentos em excesso para o comando "%s".', [SubCmdKey]));
+    Writeln(Format('Uso: hero sd %s', [SubCmdToExec.GetSyntax]));
+    Exit;
+  end;
+  SubCmdToExec.Execute(SubCmdArgs);
+end;

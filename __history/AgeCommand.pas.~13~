@@ -1,0 +1,34 @@
+unit AgeCommand;
+
+interface
+
+uses
+  Command,
+  Generics.Collections;
+
+type
+    TAgeCommand = class(TCommand)
+    private
+      Commands: TDictionary<string, ICommand>;
+    public
+      function GetKey: string; override;
+      function GetHelp: string; override;
+      procedure Execute(const Args: TArray<string>); override;
+    end;
+
+implementation
+
+function TAgeCommand.GetKey: string;
+begin Result := 'sd'; end;
+
+function TAgeCommand.GetHelp: string;
+begin
+  Result := 'Define ou mostra a idade. Uso: age <valor>';
+end;
+
+procedure TAgeCommand.Execute(const Args: TArray<string>);
+begin
+  Writeln('O comando AGE foi executado.');
+end;
+
+end.

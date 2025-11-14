@@ -1,0 +1,34 @@
+unit SDCommand;
+
+interface
+
+uses
+  Command,
+  Generics.Collections;
+
+type
+    TSDCommand = class(TCommand)
+    private
+      Commands: TDictionary<string, ICommand>;
+    public
+      function GetKey: string; override;
+      function GetHelp: string; override;
+      procedure Execute(const Args: TArray<string>); override;
+    end;
+
+implementation
+
+function TAgeCommand.GetKey: string;
+begin Result := 'sd'; end;
+
+function TAgeCommand.GetHelp: string;
+begin
+  Result := 'Gerencia os SDs, Digite hero sd help para saber mais';
+end;
+
+procedure TAgeCommand.Execute(const Args: TArray<string>);
+begin
+  Writeln('O comando SD foi executado.');
+end;
+
+end.

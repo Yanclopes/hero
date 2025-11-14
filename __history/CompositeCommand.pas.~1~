@@ -1,0 +1,49 @@
+unit CompositeCommand;
+
+interface
+
+uses
+  Generics.Collections,
+  Command,
+  HelpCommand;
+
+type
+
+  TCompositeCommand = class(TCommand)
+  private
+    FSubCommands: TDictionary<string, ICommand>;
+  protected
+    procedure RegisterSubCommand(ACommand: ICommand);
+    property SubCommands: TDictionary<string, ICommand> read FSubCommands;
+    property SubComannd: TCommand;
+  public
+    constructor Create;
+    destructor Destroy; override;
+  end;
+
+implementation
+
+constructor TCompositeCommand.Create;
+var
+  vHelpCmd: THelpCommand;
+begin
+  inherited Create;
+  FSubCommands:= TDictionary<string, ICommand>.Create;
+  vHelpCmd:= THelpCommand.Create(FSubCommands);
+  RegisterSubCommand(vHelpCmd);
+  SubComannd:= vHelpCmd.GetKey;
+end;
+
+destructor TCompositeCommand.Destroy;
+begin
+  FSubCommands.Free;
+  inherited Destroy;
+end;
+
+procedure TCompositeCommand.RegisterSubCommand(ACommand: ICommand);
+begin
+  if (ACommand = nil) or (FSubCommands = nil) then Exit;
+  FSubCommands.Add(ACommand.GetKey, ACommand);
+end;
+
+end.

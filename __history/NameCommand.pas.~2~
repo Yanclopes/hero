@@ -1,0 +1,33 @@
+unit NameCommand;
+
+interface
+
+uses
+  Command;
+
+type
+  TNameCommand = class(TCommand)
+  public
+    class const Key = 'name';
+  public
+    function GetKey: string; override;
+    procedure Execute(const Args: TArray<string>); override;
+    function GetHelp: string; override;
+  end;
+
+implementation
+
+procedure TNameCommand.Execute(const Args: TArray<string>);
+begin
+  if Length(Args) = 0 then
+    Writeln('Por favor, forneca um nome. Ex: name Joao')
+  else
+    Writeln('O nome foi definido como: ', Args[0]);
+end;
+
+function TNameCommand.GetHelp: string;
+begin
+  Result := 'Define ou mostra o nome. Uso: name <valor>';
+end;
+
+end.

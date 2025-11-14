@@ -1,0 +1,40 @@
+unit SDCreateCommand;
+
+interface
+
+uses
+  Command,
+  SysUtils,
+  Classes,
+  Generics.Collections;
+
+type
+  TSDCreateCommand = class(TCommand)
+  public
+    function GetKey: string; override;
+    function GetHelp: string; override;
+    procedure Execute(const Args: TArray<string>); override;
+  end;
+
+implementation
+
+
+function TSDCreateCommand.GetKey: string;
+begin
+  Result := 'create';
+end;
+
+function TSDCreateCommand.GetHelp: string;
+begin
+  Result := 'Cria um novo SD. Uso: sd create <nome>';
+end;
+
+procedure TSDCreateCommand.Execute(const Args: TArray<string>);
+begin
+  if Length(Args) = 0 then
+    Writeln('Erro: Faltou o nome do SD. Uso: sd create <nome>')
+  else
+    Writeln('SD "' + Args[0] + '" criado com sucesso!');
+end;
+
+end.

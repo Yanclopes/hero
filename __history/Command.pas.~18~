@@ -1,0 +1,66 @@
+unit Command;
+
+interface
+
+uses
+  Generics.Collections;
+
+type
+  ICommand = interface
+    ['{B4A39444-A415-430F-98A7-67A73F7A263C}']
+    function GetKey: string;
+    function GetHelp: string;
+    procedure Execute(const Args: TArray<string>);
+  end;
+
+  TCommand = class(TInterfacedObject, ICommand)
+  public
+    function GetKey: string; virtual; abstract;
+    function GetHelp: string; virtual; abstract;
+    procedure Execute(const Args: TArray<string>); virtual; abstract;
+  end;
+
+  TCompositeCommand = class(TCommand)
+  private
+
+    FSubCommands: TDictionary<string, ICommand>;
+  protected
+    procedure RegisterSubCommand(ACommand: ICommand);
+    property SubCommands: TDictionary<string, ICommand> read FSubCommands;
+  public
+    constructor Create;
+    destructor Destroy; override;
+  end;
+
+implementation
+
+function TCommand.GetMinArgs: Integer;
+begin
+  Result := 0;
+end;
+
+function TCommand.GetMaxArgs: Integer;
+begin
+  Result := 0;
+end;
+
+
+constructor TCompositeCommand.Create;
+begin
+  inherited Create;
+  FSubCommands := TDictionary<string, ICommand>.Create;
+end;
+
+destructor TCompositeCommand.Destroy;
+begin
+  FSubCommands.Free;
+  inherited Destroy;
+end;
+
+procedure TCompositeCommand.RegisterSubCommand(ACommand: ICommand);
+begin
+  if (ACommand = nil) or (FSubCommands = nil) then Exit;
+  FSubCommands.Add(ACommand.GetKey, ACommand);
+end;
+
+end.
